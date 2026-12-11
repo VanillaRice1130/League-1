@@ -1,0 +1,610 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEAGUE 1 // 2027-28 Broadcast Career RPG</title>
+  <style>
+    :root {
+      --bg-black: #08080a;
+      --bg-panel: #111116;
+      --bg-card: #181820;
+      --text-white: #ffffff;
+      --text-muted: #c8c8d2;
+      --border-line: rgba(255, 255, 255, 0.16);
+      --accent-orange: #ff6b00;
+      --accent-lime: #b8ff00;
+    }
+
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+
+    .mono {
+      font-family: "Courier New", Courier, monospace;
+    }
+
+
+    /* TOP BROADCAST BAR */
+    #top-hud {
+      background: var(--bg-panel);
+      border-bottom: 2px solid var(--accent-orange);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+
+    .hud-brand {
+      font-weight: 900;
+      color: var(--accent-orange);
+      letter-spacing: 1px;
+      font-size: 0.95rem;
+    }
+
+
+    .hud-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+
+    .pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+
+    .pill-lime {
+      color: var(--accent-lime);
+      border-color: var(--accent-lime);
+    }
+
+
+    .pill-orange {
+      color: var(--accent-orange);
+      border-color: var(--accent-orange);
+    }
+
+
+    .hud-btn {
+      background: var(--accent-lime);
+      color: #08080a;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-weight: 900;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+
+    .hud-btn-orange {
+      background: var(--accent-orange);
+      color: #08080a;
+    }
+
+
+    /* WIDESCREEN 3-COLUMN LAYOUT */
+    #main-grid {
+      display: grid;
+      grid-template-columns: 270px 1fr 290px;
+      gap: 14px;
+      padding: 14px 16px 64px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+
+    @media (max-width: 1024px) {
+      #main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-line);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-line);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent-orange);
+    }
+
+
+    .panel-header span:last-child {
+      color: var(--accent-lime);
+    }
+
+
+    /* LEFT PANEL: 7-HUB NAVIGATION */
+    .hub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+
+    .hub-btn {
+      background: var(--bg-card);
+      color: var(--text-white);
+      border: 1px solid var(--border-line);
+      border-radius: 6px;
+      padding: 8px 10px;
+      text-align: left;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+
+    .hub-btn strong {
+      display: block;
+      color: var(--accent-lime);
+      font-size: 0.85rem;
+    }
+
+
+    .hub-btn:hover {
+      border-color: var(--accent-orange);
+    }
+
+
+    .time-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+
+    .btn-action {
+      background: var(--bg-card);
+      color: var(--text-white);
+      border: 1px solid var(--border-line);
+      padding: 9px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+
+    .btn-primary {
+      background: var(--accent-orange);
+      color: #08080a;
+      border-color: var(--accent-orange);
+      font-weight: 900;
+    }
+
+
+    /* CENTER PANEL: VIEWPORT & CHOICES */
+    #viewport-body {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: 6px;
+      padding: 16px;
+      margin-bottom: 14px;
+      min-height: 220px;
+    }
+
+
+    #viewport-body p {
+      margin-bottom: 10px;
+      font-size: 0.94rem;
+    }
+
+
+    #viewport-choices {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+
+    .choice-btn {
+      background: var(--bg-card);
+      color: var(--text-white);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+
+    .choice-btn:hover {
+      border-color: var(--accent-orange);
+    }
+
+
+    .choice-btn.gold {
+      background: var(--accent-orange);
+      color: #08080a;
+      border-color: var(--accent-orange);
+      font-weight: 800;
+    }
+
+
+    .choice-btn.green {
+      background: var(--accent-lime);
+      color: #08080a;
+      border-color: var(--accent-lime);
+      font-weight: 800;
+    }
+
+
+    .choice-btn.cyan,
+    .choice-btn.pink {
+      background: #1d1d26;
+      color: var(--accent-lime);
+      border: 1px solid var(--accent-lime);
+    }
+
+
+    /* NEWSPAPER BOX */
+    .newspaper-box {
+      background: #0d0d12;
+      border-left: 4px solid var(--accent-lime);
+      padding: 10px 12px;
+      border-radius: 4px;
+    }
+
+
+    .paper-name {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent-orange);
+      letter-spacing: 0.8px;
+    }
+
+
+    .paper-headline {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--text-white);
+      margin: 3px 0;
+    }
+
+
+    .paper-bark {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+
+    /* RIGHT PANEL: TELEMETRY */
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 8px;
+    }
+
+
+    .stat-row span:first-child {
+      color: var(--text-muted);
+    }
+
+
+    .stat-row strong {
+      color: var(--text-white);
+      text-align: right;
+    }
+
+
+    /* BOTTOM RADIO BAR */
+    #bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-panel);
+      border-top: 2px solid var(--accent-lime);
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 700;
+      z-index: 90;
+    }
+
+
+    #wave-now-playing {
+      color: var(--accent-lime);
+    }
+
+
+    /* MATRIX 26 OS PHONE MODAL */
+    #phone-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+
+    #phone-modal.open {
+      display: flex;
+    }
+
+
+    #phone-device {
+      background: var(--bg-panel);
+      border: 2px solid var(--accent-orange);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+
+    #phone-header {
+      background: var(--bg-card);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-lime);
+      border-bottom: 1px solid var(--border-line);
+    }
+
+
+    .phone-close {
+      background: var(--accent-orange);
+      color: #08080a;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+
+    #phone-apps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      padding: 10px;
+      background: #0d0d12;
+      border-bottom: 1px solid var(--border-line);
+    }
+
+
+    .app-icon {
+      background: var(--bg-card);
+      color: var(--text-white);
+      border: 1px solid var(--border-line);
+      padding: 7px 4px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+
+    .app-icon.active {
+      background: var(--accent-lime);
+      color: #08080a;
+      border-color: var(--accent-lime);
+    }
+
+
+    #phone-screen {
+      padding: 14px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- TOP BROADCAST HUD -->
+  <div id="top-hud">
+    <div class="hud-brand">ASN 5G // LEAGUE 1 (2027-28)</div>
+    <div class="hud-pills">
+      <span class="pill pill-orange" id="hud-location">LAKLAN // STADIUM</span>
+      <span class="pill" id="hud-clock">THU, JUN 3, 2027 - MORNING</span>
+      <span class="pill" id="hud-weather">CLEAR SUN</span>
+      <span class="pill pill-lime" id="hud-cash">$5,000</span>
+      <span class="pill" id="hud-fame">TIER 1 FAME</span>
+      <button class="hud-btn" onclick="togglePhone()">MATRIX 26 OS</button>
+      <button class="hud-btn hud-btn-orange" onclick="startNewCareer(false)">NEW CAREER</button>
+    </div>
+  </div>
+
+
+  <!-- MAIN 3-COLUMN GAME STAGE -->
+  <div id="main-grid">
+
+
+    <!-- LEFT PANEL: 7-HUB CITY MAP & CALENDAR -->
+    <div class="panel">
+      <div class="panel-header">
+        <span>7-Hub City Map</span>
+        <span id="city-badge">LAKLAN</span>
+      </div>
+      <div class="hub-list">
+        <button class="hub-btn" onclick="visitHub('oldTown')"><strong>Old Town</strong>Cage Ball / Mystery Thrift</button>
+        <button class="hub-btn" onclick="visitHub('newTown')"><strong>New Town</strong>Galas / VIP &amp; Dates</button>
+        <button class="hub-btn" onclick="visitHub('mainStreet')"><strong>Main Street</strong>5 Core Storefronts</button>
+
+
+        <button class="hub-btn" onclick="visitHub('trainStation')"><strong>Train Station</strong>9 Regional Rail Lines</button>
+        <button class="hub-btn" onclick="visitHub('stadium')"><strong>Stadium</strong>Matches / Drills</button>
+        <button class="hub-btn" onclick="visitHub('park')"><strong>Park</strong>Dawn Run / Chess</button>
+        <button class="hub-btn" onclick="visitHub('waterFeature')"><strong>Water Feature</strong>Dates / Rendezvous</button>
+      </div>
+
+
+      <div class="panel-header" style="margin-top:16px;">
+        <span>Time &amp; Matchday</span>
+        <span id="md-badge">MD 0 / 40</span>
+      </div>
+      <div class="time-controls">
+        <button class="btn-action" onclick="advanceDayPhase(1)">Wait / Next Day Phase (+6 Hrs)</button>
+        <button class="btn-action btn-primary" onclick="triggerNextMatch()">Advance to Next Fixture (League 1/A)</button>
+      </div>
+    </div>
+
+
+    <!-- CENTER PANEL: BROADCAST VIEWPORT & NEWSPAPER -->
+    <div class="panel">
+      <div class="panel-header">
+        <span id="stage-act">PROLOGUE // THE HEX-VOLT TAPE</span>
+        <span id="stage-club">UNATTACHED ROOKIE</span>
+      </div>
+
+
+      <div id="viewport-body">
+        <h3>Welcome to League 1!</h3>
+        <p>Initializing Matrix 26 Telemetry...</p>
+        <p>If you are seeing this message, make sure all 5 external JS files (<code>data_world.js</code>, <code>data_items.js</code>, <code>engine.js</code>, <code>story.js</code>, and <code>minigames.js</code>) are saved in the same folder as <code>league1.html</code>.</p>
+      </div>
+
+
+      <div id="viewport-choices"></div>
+
+
+      <div class="newspaper-box">
+        <div class="paper-name" id="paper-source">THE BORIN BEACON // FRONT PAGE</div>
+        <div class="paper-headline" id="paper-headline">"ACADEMY GRADUATION SHOWCASE SET TO KICK OFF NEW MORDOR SUMMER"</div>
+        <div class="paper-bark" id="paper-bark">Street Buzz: Locals are watching to see which League 1 club signs the next big hometown prospect.</div>
+      </div>
+    </div>
+
+
+    <!-- RIGHT PANEL: TELEMETRY, DYNAMIC CAST & GARAGE -->
+    <div class="panel">
+      <div class="panel-header">
+        <span>MC Telemetry</span>
+        <span id="mc-ovr">OVR 74 - 0.0 RAT</span>
+      </div>
+      <div class="stat-row"><span>Name:</span><strong id="stat-name">Custom Rookie</strong></div>
+      <div class="stat-row"><span>Division:</span><strong id="stat-div">League 1 (Men's)</strong></div>
+      <div class="stat-row"><span>Personality:</span><strong id="stat-pers">Humble</strong></div>
+      <div class="stat-row"><span>Allegiance:</span><strong id="stat-allegiance">Undecided</strong></div>
+      <div class="stat-row"><span>Season G/A:</span><strong id="stat-ga">0 Goals - 0 Assists</strong></div>
+      <div class="stat-row"><span>Cage Wins:</span><strong id="stat-cage">0 / 18 Squads</strong></div>
+      <div class="stat-row"><span>Easter Eggs:</span><strong id="stat-eggs">0 / 20 Found</strong></div>
+
+
+      <div class="panel-header" style="margin-top:16px;">
+        <span>Dynamic Cast Matrix</span>
+        <span>LOCKED</span>
+      </div>
+      <div class="stat-row"><span>Head Coach:</span><strong id="cast-coach">Luis Garcia (Youth)</strong></div>
+      <div class="stat-row"><span>Captain:</span><strong id="cast-captain">TBD</strong></div>
+      <div class="stat-row"><span>Team Diva:</span><strong id="cast-diva">TBD</strong></div>
+      <div class="stat-row"><span>Quiet Kid:</span><strong id="cast-quiet">TBD</strong></div>
+      <div class="stat-row"><span>Love Interest:</span><strong id="cast-love">Gala 1 Tug-of-War</strong></div>
+      <div class="stat-row"><span>Mid-Table Rival:</span><strong id="cast-rival">TBD</strong></div>
+
+
+      <div class="panel-header" style="margin-top:16px;">
+        <span>Garage &amp; Residence</span>
+      </div>
+      <div class="stat-row"><span>Car:</span><strong id="asset-car">1994 FM Rust-Bucket (T1)</strong></div>
+      <div class="stat-row"><span>Home:</span><strong id="asset-home">Old Town Walk-Up Studio (T1)</strong></div>
+      <div class="stat-row"><span>Bag:</span><strong id="asset-bag">Academy Drawstring (T1)</strong></div>
+    </div>
+
+
+  </div>
+
+
+  <!-- BOTTOM RADIO & TELEMETRY BAR -->
+  <div id="bottom-bar">
+    <span id="wave-now-playing">WAVE RADIO: 91.2 MARIPOSA SUNSHINE - "Crimson Petals (Cattan '26 Remix)"</span>
+    <span>MATRIX 26 TELEMETRY ACTIVE - SAVE SYSTEM READY</span>
+  </div>
+
+
+  <!-- MATRIX 26 OS PHONE MODAL -->
+  <div id="phone-modal">
+    <div id="phone-device">
+      <div id="phone-header">
+        <span>[ASN 5G] MATRIX 26 OS // 2027-28</span>
+        <span id="phone-time">THU JUN 3 - 10:00 AM</span>
+        <button class="phone-close" onclick="togglePhone()">CLOSE</button>
+      </div>
+      <div id="phone-apps">
+        <button class="app-icon active" onclick="openApp('chrono', this)">CHRONO26</button>
+        <button class="app-icon" onclick="openApp('locker', this)">LOCKERROOM</button>
+        <button class="app-icon" onclick="openApp('transit', this)">TRANSIT26</button>
+        <button class="app-icon" onclick="openApp('kitroom', this)">KITROOM</button>
+        <button class="app-icon" onclick="openApp('ballot', this)">BALLOT26</button>
+        <button class="app-icon" onclick="openApp('pitchgram', this)">PITCHGRAM</button>
+        <button class="app-icon" onclick="openApp('pressbox', this)">PRESSBOX</button>
+        <button class="app-icon" onclick="openApp('table', this)">TABLE/M26</button>
+        <button class="app-icon" onclick="openApp('vaultpay', this)">VAULTPAY</button>
+        <button class="app-icon" onclick="openApp('wave', this)">WAVE FM</button>
+      </div>
+      <div id="phone-screen"></div>
+    </div>
+  </div>
+
+
+  <!-- LOAD ORDER: DATA -> ENGINE -> STORY -> MINIGAMES -->
+  <script src="data_world.js"></script>
+  <script src="data_items.js"></script>
+  <script src="engine.js"></script>
+  <script src="story.js"></script>
+  <script src="minigames.js"></script>
+
+
+</body>
+</html>
